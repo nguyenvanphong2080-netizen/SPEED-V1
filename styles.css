@@ -1,0 +1,140 @@
+/* ====== RESET & BASE ====== */
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+html,body,#app{height:100%}
+body{
+  background: linear-gradient(120deg,#0f172a 0%, #081028 30%, #0f1a42 60%, #0b1220 100%);
+  color:#e6eef8;
+  overflow:hidden;
+}
+
+/* ====== NỀN SẮC NÉT + HỒI NHẤP (glow + moving gradient) ====== */
+.bg {
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background: radial-gradient(circle at 10% 20%, rgba(255,120,80,0.08), transparent 6%),
+              radial-gradient(circle at 80% 70%, rgba(80,180,255,0.06), transparent 12%);
+  animation: bgMove 12s linear infinite;
+  mix-blend-mode:screen;
+  filter:blur(12px) saturate(120%);
+}
+@keyframes bgMove{
+  0%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-30px) rotate(2deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+
+/* floating particles */
+.particle{
+  position:absolute; width:6px; height:6px; border-radius:50%;
+  background:rgba(255,255,255,0.06); box-shadow:0 0 12px rgba(255,255,255,0.06);
+  animation: float 8s ease-in-out infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0) translateX(0)}
+  50%{transform:translateY(-40px) translateX(20px)}
+  100%{transform:translateY(0) translateX(0)}
+}
+
+/* ====== LAYOUT ====== */
+.container{display:flex;height:100vh;position:relative;z-index:2}
+.sidebar{
+  width:280px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+  backdrop-filter: blur(6px);
+  border-right:1px solid rgba(255,255,255,0.04);
+  padding:20px; display:flex;flex-direction:column;gap:12px;
+}
+
+.logo{
+  font-weight:700; font-size:18px; letter-spacing:0.6px; display:flex;align-items:center;gap:10px;
+}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(45deg,#ff7a59,#ffd86b); box-shadow:0 6px 24px rgba(255,120,90,0.12);}
+
+.menu {margin-top:14px; display:flex;flex-direction:column;gap:8px;}
+.menu button{
+  text-align:left; padding:12px 14px; border-radius:10px; border: none; cursor:pointer;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color:inherit; font-weight:600; display:flex;justify-content:space-between;align-items:center;
+  box-shadow:0 6px 18px rgba(2,6,23,0.35), inset 0 -2px 0 rgba(255,255,255,0.01);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.menu button:hover{transform:translateX(6px)}
+.menu button .chev{opacity:.7;font-size:13px}
+
+/* menu content / dropdown panel */
+.panel{
+  margin-top:8px; padding:12px; border-radius:10px; background:rgba(0,0,0,0.18);
+  border:1px solid rgba(255,255,255,0.03); display:none; flex-direction:column; gap:10px;
+}
+.panel.active{display:flex}
+
+.option{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.option label{flex:1; font-weight:600; font-size:14px}
+.switch{
+  width:46px;height:26px;border-radius:20px;background:rgba(255,255,255,0.08);position:relative;cursor:pointer;
+}
+.switch .knob{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .16s ease, background .16s ease;
+}
+.switch.on{background:linear-gradient(90deg,#4ade80,#06b6d4)}
+.switch.on .knob{left:23px;background:#042a2c}
+
+/* disabled style */
+.switch.disabled{opacity:.36;cursor:not-allowed;}
+
+/* central area */
+.main{
+  flex:1; padding:36px; display:flex;flex-direction:column; gap:18px;
+}
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.title{font-size:20px;font-weight:800}
+.subtitle{color:rgba(230,238,248,0.7);font-size:13px}
+
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);
+  box-shadow:0 10px 30px rgba(2,6,23,0.45);
+}
+
+/* status badges / chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700;font-size:13px}
+
+/* big activate button */
+.actions{display:flex;gap:12px;align-items:center}
+.btn{
+  padding:12px 18px;border-radius:12px;border:none;font-weight:800;cursor:pointer;
+  background:linear-gradient(90deg,#ff7a59,#ffd86b); color:#07101a;box-shadow:0 10px 30px rgba(255,120,90,0.12);
+  transition:transform .12s ease;
+}
+.btn:active{transform:translateY(2px)}
+
+/* blinking headline */
+.blink{
+  display:inline-block; animation: blinkText 1.6s linear infinite; font-weight:900;
+  background:linear-gradient(90deg,#ffd86b,#ff7a59,#ff6a95); -webkit-background-clip:text; color:transparent;
+}
+@keyframes blinkText{
+  0%{opacity:1}
+  50%{opacity:.55}
+  100%{opacity:1}
+}
+
+/* right area / log */
+.right{
+  width:360px;padding:20px;border-left:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:12px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+}
+.log{flex:1;overflow:auto;padding:12px;border-radius:10px;background:rgba(2,6,23,0.32);font-size:13px}
+.ad{
+  padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px dashed rgba(255,255,255,0.03); font-size:14px;
+}
+
+/* responsive */
+@media(max-width:900px){
+  .right{display:none}
+  .sidebar{width:220px}
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panel — FreeFire Control (Demo UI)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg"></div>
+
+  <!-- floating particles -->
+  <div class="particle" style="left:6%;top:60%;animation-duration:9s;opacity:.12"></div>
+  <div class="particle" style="left:82%;top:18%;width:10px;height:10px;opacity:.09;animation-duration:12s"></div>
+  <div class="particle" style="left:56%;top:85%;opacity:.07;animation-duration:14s"></div>
+
+  <div id="app" class="container">
+    <!-- SIDEBAR MENU -->
+    <aside class="sidebar">
+      <div class="logo"><span class="dot"></span>FF Control • Demo</div>
+
+      <div class="menu">
+        <button class="menu-btn" data-target="panel-aim">Aimbot <span class="chev">▶</span></button>
+        <div id="panel-aim" class="panel">
+          <div class="option"><label>AIMLOCK</label><div class="switch" data-key="aim.AIMLOCK"><div class="knob"></div></div></div>
+          <div class="option"><label>AIM UMP</label><div class="switch" data-key="aim.AIM_UMP"><div class="knob"></div></div></div>
+          <div class="option"><label>AIM M1887</label><div class="switch" data-key="aim.AIM_M1887"><div class="knob"></div></div></div>
+          <div class="option"><label>AIM MP40</label><div class="switch" data-key="aim.AIM_MP40"><div class="knob"></div></div></div>
+        </div>
+
+        <button class="menu-btn" data-target="panel-sens">Sensitivity <span class="chev">▶</span></button>
+        <div id="panel-sens" class="panel">
+          <div class="option"><label>NHẠY GAME</label><div class="switch" data-key="sens.NHAY_GAME"><div class="knob"></div></div></div>
+          <div class="option"><label>NHẠY X2</label><div class="switch" data-key="sens.NHAY_X2"><div class="knob"></div></div></div>
+          <div class="option"><label>BUFF FPS GAME</label><div class="switch" data-key="sens.BUFF_FPS"><div class="knob"></div></div></div>
+        </div>
+
+        <button class="menu-btn" data-target="panel-nhay">Nhạy <span class="chev">▶</span></button>
+        <div id="panel-nhay" class="panel">
+          <div class="option"><label>Nhạy tinh tế</label><div class="switch" data-key="nhay.T1"><div class="knob"></div></div></div>
+          <div class="option"><label>Nhạy nhanh</label><div class="switch" data-key="nhay.T2"><div class="knob"></div></div></div>
+        </div>
+
+        <button class="menu-btn" data-target="panel-buff">Buff Màn <span class="chev">▶</span></button>
+        <div id="panel-buff" class="panel">
+          <div class="option"><label>Độ sáng tối ưu</label><div class="switch" data-key="buff.BRIGHT"><div class="knob"></div></div></div>
+          <div class="option"><label>Giảm lag frame</label><div class="switch" data-key="buff.REDUCE_LAG"><div class="knob"></div></div></div>
+        </div>
+
+        <button class="menu-btn" data-target="panel-fps">Tăng FPS <span class="chev">▶</span></button>
+        <div id="panel-fps" class="panel">
+          <div class="option"><label>FPS Boost 60+</label><div class="switch" data-key="fps.BOOST60"><div class="knob"></div></div></div>
+          <div class="option"><label>Chế độ tiết kiệm</label><div class="switch" data-key="fps.POWER_SAVE"><div class="knob"></div></div></div>
+        </div>
+
+      </div>
+
+      <!-- open app button -->
+      <div style="margin-top:auto">
+        <button id="open-app" class="btn" style="width:100%">Mở Free Fire</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="header">
+        <div>
+          <div class="title">Control Panel <span class="blink">[Demo]</span></div>
+          <div class="subtitle">Giao diện điều khiển các chức năng — chỉ là mô phỏng UI</div>
+        </div>
+        <div class="chips">
+          <div class="chip" id="active-count">Active: 0</div>
+          <div class="chip" id="saved-status">Đã lưu: Không</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:800;font-size:16px">Tình trạng chức năng</div>
+            <div style="color:rgba(230,238,248,0.7);margin-top:6px">Bật/tắt nhiều tính năng cùng lúc — lưu cục bộ bằng LocalStorage</div>
+          </div>
+          <div class="actions">
+            <button id="save-btn" class="btn" title="Lưu cấu hình">Lưu cấu hình</button>
+            <button id="reset-btn" class="btn" style="background:linear-gradient(90deg,#7dd3fc,#60a5fa)" title="Đặt lại">Đặt lại</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" id="status-list"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:800">Giới thiệu (advert)</div>
+          <div style="color:rgba(230,238,248,0.6)">✦ Không gian quảng cáo</div>
+        </div>
+        <div style="margin-top:10px;color:rgba(230,238,248,0.85);line-height:1.5">
+          <!-- Đây là văn phong ad theo yêu cầu -->
+          <strong>Ad:</strong> Văn phòng mượt - tay lái siêu êm. Panel demo này giúp bạn thử nghiệm cấu hình cảm giác (chỉ UI). Nếu bạn muốn tư vấn tối ưu trải nghiệm chơi (cấu hình máy, cài đặt đồ họa, mẹo tối ưu pin & tản nhiệt), mình có thể hỗ trợ kỹ thuật an toàn. Mọi chỉnh sửa can thiệp trực tiếp vào trò chơi là trái chính sách - vui lòng không yêu cầu mã can thiệp.
+        </div>
+      </div>
+
+      <!-- Expiry / countdown -->
+      <div class="card" id="expiry-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:800">Thời gian sử dụng còn lại</div>
+            <div style="color:rgba(230,238,248,0.7);margin-top:6px">Hệ thống hiển thị đếm ngược 10 ngày (ngày:giờ:phút:giây)</div>
+          </div>
+          <div class="chips">
+            <div class="chip" id="expiry-count">10 ngày 00:00:00</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;color:rgba(230,238,248,0.8);font-size:13px">
+          Hạn dùng đến: <span id="expiry-datetime">—</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT: logs / info -->
+    <aside class="right">
+      <div class="card" style="padding:12px">
+        <div style="font-weight:900">Lịch sử hoạt động</div>
+        <div style="font-size:13px;color:rgba(230,238,248,0.7);margin-top:6px">Các thay đổi trạng thái sẽ được ghi lại ở đây (chỉ local).</div>
+      </div>
+
+      <div class="log card" id="log"></div>
+
+      <div class="ad">
+        <div style="font-weight:800;margin-bottom:6px">Thông tin thêm</div>
+        <div style="font-size:13px;color:rgba(230,238,248,0.8)">
+          Lưu ý: Panel này KHÔNG thực hiện thay đổi cấu hình trong trò chơi. Dùng để thử UI, lưu cấu hình giả lập, hoặc làm giao diện portfolio.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
